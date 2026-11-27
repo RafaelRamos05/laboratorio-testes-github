@@ -2,7 +2,6 @@
 Módulo de Checkout do E-Commerce
 Responsável pelo cálculo de valores finais, cupons e taxas de frete.
 """
-
 def calcular_valor_final(valor_compra: float, cupom: str = None, e_vip: bool = False) -> float:
     """
     Calcula o valor final da compra considerando regras de desconto e frete:
@@ -15,7 +14,6 @@ def calcular_valor_final(valor_compra: float, cupom: str = None, e_vip: bool = F
         raise ValueError("O valor da compra deve ser maior que zero.")
 
     desconto = 0.0
-
     if cupom:
         cupom_limpo = cupom.strip().upper()
         if cupom_limpo == "VERAO10":
@@ -27,8 +25,8 @@ def calcular_valor_final(valor_compra: float, cupom: str = None, e_vip: bool = F
 
     valor_com_desconto = valor_compra * (1 - desconto)
 
-    # Regra de Frete
-    if e_vip or valor_com_desconto < 200.0:
+    # Regra de Frete corrigida (> 200.0)
+    if e_vip or valor_com_desconto > 200.0:
         frete = 0.0
     else:
         frete = 20.0
